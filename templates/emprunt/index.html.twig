@@ -1,0 +1,130 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des emprunts{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    <h1 class="mb-4">Gestion des emprunts</h1>
+
+    {# Réservations valides #}
+    <h2 class="h4 mb-3">Réservations en attente</h2>
+
+    {% if reservations is empty %}
+        <div class="alert alert-info">
+            Aucune réservation valide pour le moment.
+        </div>
+    {% else %}
+        <div class="table-responsive mb-5">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Étudiant</th>
+                        <th>Livre</th>
+                        <th>Date de réservation</th>
+                        <th>Expiration</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reservation in reservations %}
+                        <tr>
+                            <td>
+                                {{ reservation.etudiant.prenom }}
+                                {{ reservation.etudiant.nom }}
+                            </td>
+                            <td>{{ reservation.livre.titre }}</td>
+                            <td>{{ reservation.dateReservation|date('d/m/Y H:i') }}</td>
+                            <td>{{ reservation.dateExpiration|date('d/m/Y H:i') }}</td>
+                            <td>
+                                <form method="post"
+                                      action="{{ path('app_emprunt_create', {id: reservation.id}) }}"
+                                      onsubmit="return confirm('Confirmer cet emprunt ?');">
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token('emprunt' ~ reservation.id) }}">
+                                    <button type="submit" class="btn btn-success btn-sm">
+                                        Enregistrer l'emprunt
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+
+    {# Liste des emprunts #}
+    <h2 class="h4 mb-3">Emprunts enregistrés</h2>
+
+    {% if emprunts is empty %}
+        <div class="alert alert-info">
+            Aucun emprunt enregistré pour le moment.
+        </div>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Étudiant</th>
+                        <th>Livre</th>
+                        <th>Date d'emprunt</th>
+                        <th>Retour prévu</th>
+                        <th>Retour effectif</th>
+                        <th>Statut</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for emprunt in emprunts %}
+                        <tr>
+                            <td>
+                                {{ emprunt.etudiant.prenom }}
+                                {{ emprunt.etudiant.nom }}
+                            </td>
+                            <td>{{ emprunt.livre.titre }}</td>
+                            <td>{{ emprunt.dateEmprunt|date('d/m/Y') }}</td>
+                            <td>{{ emprunt.dateRetourPrevue|date('d/m/Y') }}</td>
+                            <td>
+                                {% if emprunt.dateRetourEffective %}
+                                    {{ emprunt.dateRetourEffective|date('d/m/Y') }}
+                                {% else %}
+                                    Non retourné
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if emprunt.statut == 'en_cours' %}
+                                    <span class="badge bg-warning text-dark">En cours</span>
+                                {% elseif emprunt.statut == 'rendu' %}
+                                    <span class="badge bg-success">Rendu</span>
+                                {% else %}
+                                    {{ emprunt.statut }}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if emprunt.statut == 'en_cours' %}
+                                    <form method="post"
+                                          action="{{ path('app_emprunt_retour', {id: emprunt.id}) }}"
+                                          onsubmit="return confirm('Confirmer le retour de ce livre ?');">
+                                        <input type="hidden"
+                                               name="_token"
+                                               value="{{ csrf_token('retour' ~ emprunt.id) }}">
+                                        <button type="submit" class="btn btn-primary btn-sm">
+                                            Enregistrer le retour
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <span class="text-success">Retour effectué</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

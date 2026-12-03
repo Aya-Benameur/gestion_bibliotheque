@@ -1,0 +1,81 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - Bibliothèque{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3 class="mb-0">Créer un compte</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <p class="text-muted text-center mb-4">
+                        Inscris-toi pour accéder au catalogue et réserver des livres.
+                    </p>
+
+                    {{ form_start(registrationForm) }}
+
+                        {{ form_row(registrationForm.nom, {
+                            label: 'Nom',
+                            attr: {
+                                class: 'form-control',
+                                placeholder: 'Ton nom'
+                            }
+                        }) }}
+
+                        {{ form_row(registrationForm.prenom, {
+                            label: 'Prénom',
+                            attr: {
+                                class: 'form-control',
+                                placeholder: 'Ton prénom'
+                            }
+                        }) }}
+
+                        {{ form_row(registrationForm.email, {
+                            label: 'Adresse e-mail',
+                            attr: {
+                                class: 'form-control',
+                                placeholder: 'exemple@email.com'
+                            }
+                        }) }}
+
+                        {{ form_row(registrationForm.plainPassword, {
+                            label: 'Mot de passe',
+                            attr: {
+                                class: 'form-control',
+                                placeholder: 'Choisis un mot de passe'
+                            }
+                        }) }}
+
+                        {{ form_row(registrationForm.agreeTerms, {
+                            label: 'J’accepte les conditions d’utilisation'
+                        }) }}
+
+                        <button type="submit" class="btn btn-primary w-100 mt-3">
+                            Créer mon compte
+                        </button>
+
+                    {{ form_end(registrationForm) }}
+
+                    <hr>
+
+                    <p class="text-center mb-0">
+                        Tu as déjà un compte ?
+                        <a href="{{ path('app_login') }}">Se connecter</a>
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Gestion Bibliothèque{% endblock %}</title>
+
+    <link rel="icon" type="image/png"
+          href="{{ asset('images/logo-bibliotheque.webp.png') }}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #F8F2E7;
+            --terracotta: #C77D55;
+            --terracotta-dark: #A95F3D;
+            --sage: #8A9B72;
+            --gold: #D9AD68;
+            --brown: #49372E;
+            --white: #FFFFFF;
+        }
+
+        /* ARRIERE-PLAN */
+        html {
+            min-height: 100%;
+            background: var(--cream);
+        }
+
+        body {
+            background: transparent;
+            color: var(--brown);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            position: relative;
+            isolation: isolate;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -40px;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(
+                    ellipse at 12% 20%,
+                    rgba(138, 155, 114, 0.38),
+                    transparent 42%
+                ),
+                radial-gradient(
+                    ellipse at 88% 25%,
+                    rgba(199, 125, 85, 0.30),
+                    transparent 43%
+                ),
+                radial-gradient(
+                    ellipse at 50% 90%,
+                    rgba(217, 173, 104, 0.32),
+                    transparent 48%
+                ),
+                #F8F2E7;
+            filter: blur(35px);
+        }
+
+        /* NAVIGATION */
+        .main-navbar {
+            background: var(--brown);
+            padding: 12px 0;
+            box-shadow: 0 4px 18px rgba(73, 55, 46, 0.15);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--white) !important;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .site-logo {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: var(--white);
+            padding: 3px;
+        }
+
+        .navbar-nav {
+            gap: 7px;
+            align-items: center;
+        }
+
+        .main-navbar .nav-link {
+            color: var(--cream) !important;
+            font-weight: 500;
+            padding: 10px 14px !important;
+            border-radius: 9px;
+            transition: 0.25s;
+        }
+
+        .main-navbar .nav-link:hover {
+            background: var(--terracotta);
+            color: white !important;
+        }
+
+        .main-navbar .nav-link.logout {
+            background: var(--terracotta);
+            color: white !important;
+        }
+
+        .navbar-toggler {
+            border-color: var(--gold);
+        }
+
+        .navbar-toggler-icon {
+            filter: brightness(0) invert(1);
+        }
+
+        /* CONTENU */
+        main {
+            min-height: 75vh;
+            padding: 35px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+
+        /* CARTES */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(217, 173, 104, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(73, 55, 46, 0.09);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: var(--brown);
+            color: white;
+            border: none;
+            padding: 18px 22px;
+        }
+
+        /* BOUTONS */
+        .btn-primary {
+            background: var(--terracotta);
+            border-color: var(--terracotta);
+            color: white;
+            border-radius: 9px;
+            padding: 9px 18px;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: var(--terracotta-dark);
+            border-color: var(--terracotta-dark);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: white;
+            border-radius: 9px;
+        }
+
+        .btn-success:hover {
+            background: #71845B;
+            border-color: #71845B;
+            color: white;
+        }
+
+        .btn-info {
+            background: #D9AD68;
+            border-color: #D9AD68;
+            color: var(--brown);
+            border-radius: 9px;
+        }
+
+        .btn-info:hover {
+            background: #C8954D;
+            border-color: #C8954D;
+            color: white;
+        }
+
+        /* FORMULAIRES */
+        .form-control,
+        .form-select {
+            border: 1px solid #E2D6C5;
+            border-radius: 9px;
+            padding: 10px 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--terracotta);
+            box-shadow: 0 0 0 0.2rem rgba(199, 125, 85, 0.15);
+        }
+
+        /* TITRES */
+        h1, h2, h3, h4, h5 {
+            color: var(--brown);
+            font-weight: 700;
+        }
+
+        /* TABLEAUX */
+        .table {
+            --bs-table-bg: rgba(255, 255, 255, 0.94);
+            color: var(--brown);
+            vertical-align: middle;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table thead th {
+            background: #EFE5D5;
+            color: var(--brown);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .table tbody tr:hover {
+            background: #F8F0E3;
+        }
+
+        /* ALERTES */
+        .alert {
+            border: none;
+            border-radius: 11px;
+        }
+
+        .alert-success {
+            background: #E7EEDC;
+            color: #405536;
+        }
+
+        .alert-warning {
+            background: #FFF1D7;
+            color: #805B22;
+        }
+
+        .alert-danger {
+            background: #F8E1DC;
+            color: #8D3F32;
+        }
+
+        /* PIED DE PAGE */
+        .site-footer {
+            background: var(--brown);
+            color: var(--cream);
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 991px) {
+            .navbar-nav {
+                align-items: stretch;
+                margin-top: 15px;
+            }
+
+            .main-navbar .nav-link {
+                padding: 10px !important;
+            }
+        }
+    </style>
+
+    {% block stylesheets %}{% endblock %}
+
+    {% block javascripts %}
+        {% block importmap %}
+            {{ importmap('app') }}
+        {% endblock %}
+    {% endblock %}
+
+    {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
+
+    {% if frankenphp_hot_reload %}
+        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
+        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+    {% endif %}
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar navbar-expand-lg navbar-dark main-navbar">
+        <div class="container">
+
+            <a class="navbar-brand" href="{{ path('app_livre_index') }}">
+                <img
+                    src="{{ asset('images/logo-bibliotheque.webp.png') }}"
+                    alt="Logo Bibliothèque"
+                    class="site-logo"
+                >
+                <span>Ma Bibliothèque</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainMenu"
+                    aria-controls="mainMenu"
+                    aria-expanded="false"
+                    aria-label="Ouvrir le menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <div class="navbar-nav ms-auto">
+
+                    {% if app.user %}
+
+                        <a class="nav-link" href="{{ path('app_livre_index') }}">
+                            Catalogue
+                        </a>
+
+                        {% if is_granted('ROLE_ETUDIANT') %}
+                            <a class="nav-link" href="{{ path('app_reservation_index') }}">
+                                Mes réservations
+                            </a>
+
+                            <a class="nav-link" href="{{ path('app_chatbot') }}">
+                                Assistant IA
+                            </a>
+                        {% endif %}
+
+                        {% if is_granted('ROLE_AGENT') %}
+                            <a class="nav-link" href="{{ path('app_auteur_index') }}">
+                                Auteurs
+                            </a>
+
+                            <a class="nav-link" href="{{ path('app_categorie_index') }}">
+                                Catégories
+                            </a>
+
+                            <a class="nav-link" href="{{ path('app_editeur_index') }}">
+                                Éditeurs
+                            </a>
+                        {% endif %}
+
+                        <a class="nav-link logout" href="{{ path('app_logout') }}">
+                            Déconnexion
+                        </a>
+
+                    {% else %}
+
+                        <a class="nav-link" href="{{ path('app_login') }}">
+                            Connexion
+                        </a>
+
+                        <a class="nav-link" href="{{ path('app_register') }}">
+                            Inscription
+                        </a>
+
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MESSAGES FLASH -->
+    <div class="container mt-4">
+
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {% for message in app.flashes('warning') %}
+            <div class="alert alert-warning">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {% for message in app.flashes('danger') %}
+            <div class="alert alert-danger">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- CONTENU DES PAGES -->
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p class="mb-1">Ma Bibliothèque</p>
+        <small>Un espace de lecture et de découverte.</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Assistant IA - Bibliothèque{% endblock %}
+
+{% block body %}
+
+<div class="container mt-5">
+    <div class="card shadow mx-auto" style="max-width: 750px;">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">🤖 Assistant de la bibliothèque</h4>
+            <small>Posez vos questions sur nos livres</small>
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-info">
+                Bonjour ! Je peux vous aider à rechercher des livres
+                et vérifier leur disponibilité.
+            </div>
+
+            {% if reponse is not null %}
+                <div class="alert alert-secondary mt-3">
+
+                    <strong>Votre question :</strong>
+                    <p>{{ question }}</p>
+
+                    <hr>
+
+                    <strong>🤖 Assistant :</strong>
+                    <p class="mb-0">{{ reponse|nl2br }}</p>
+
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{{ path('app_chatbot') }}" data-turbo="false">
+
+                <div class="mb-3">
+                    <label class="form-label">Votre question</label>
+
+                    <input
+                        type="text"
+                        name="question"
+                        class="form-control"
+                        placeholder="Quels livres sont disponibles ?"
+                        value="{{ question }}"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Envoyer
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

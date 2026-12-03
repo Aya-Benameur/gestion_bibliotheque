@@ -1,0 +1,52 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails du livre{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1>Détails du livre</h1>
+
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <th>Id</th>
+                    <td>{{ livre.id }}</td>
+                </tr>
+                <tr>
+                    <th>Titre</th>
+                    <td>{{ livre.titre }}</td>
+                </tr>
+                <tr>
+                    <th>ISBN</th>
+                    <td>{{ livre.isbn }}</td>
+                </tr>
+                <tr>
+                    <th>Date de publication</th>
+                    <td>{{ livre.datePublication ? livre.datePublication|date('Y-m-d') : '' }}</td>
+                </tr>
+                <tr>
+                    <th>Description</th>
+                    <td>{{ livre.description }}</td>
+                </tr>
+                <tr>
+                    <th>Quantité</th>
+                    <td>{{ livre.quantite }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a href="{{ path('app_livre_index') }}" class="btn btn-secondary">
+            Retour à la liste
+        </a>
+
+        {% if is_granted('ROLE_AGENT') %}
+            <a href="{{ path('app_livre_edit', {'id': livre.id}) }}"
+               class="btn btn-warning">
+                Modifier
+            </a>
+
+            {{ include('livre/_delete_form.html.twig') }}
+        {% endif %}
+    </div>
+{% endblock %}

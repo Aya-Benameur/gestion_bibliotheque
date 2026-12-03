@@ -1,0 +1,56 @@
+
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    firewalls:
+        dev:
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
+            security: false
+
+        main:
+            lazy: true
+            provider: app_user_provider
+
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+
+            logout:
+                path: app_logout
+                target: app_login
+
+    access_control:
+        # Pages publiques
+        - { path: ^/login$, roles: PUBLIC_ACCESS }
+        - { path: ^/register$, roles: PUBLIC_ACCESS }
+
+        # Gestion des livres : Agent uniquement
+        - { path: ^/livre/new$, roles: ROLE_AGENT }
+        - { path: ^/livre/[0-9]+/edit$, roles: ROLE_AGENT }
+        - { path: ^/livre/[0-9]+$, methods: [POST], roles: ROLE_AGENT }
+
+        # Gestion des emprunts : Agent uniquement
+        - { path: ^/emprunt, roles: ROLE_AGENT }
+
+        # Gestion des auteurs, catégories et éditeurs : Agent uniquement
+        - { path: ^/auteur, roles: ROLE_AGENT }
+        - { path: ^/categorie, roles: ROLE_AGENT }
+        - { path: ^/editeur, roles: ROLE_AGENT }
+
+        # Réservations : Étudiant uniquement
+        - { path: ^/mes-reservations, roles: ROLE_ETUDIANT }
+        - { path: ^/reservation, roles: ROLE_ETUDIANT }
+
+        # Assistant IA : Étudiant uniquement
+        - { path: ^/chatbot, roles: ROLE_ETUDIANT }
+
+        # Consultation des livres : utilisateurs connectés
+        - { path: ^/livre, roles: ROLE_USER }
